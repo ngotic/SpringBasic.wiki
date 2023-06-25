@@ -77,7 +77,7 @@
 ## Spring XML 
 - 기본 root-context.xml의 기본 형태가 아래와 같다. 가장 바깥엔 beans인데 안쪽에 bean을 하나씩 추가해서 사용한다. 
 - servlet-context.xml는 가장 외곽엔 beans:beans를 쓰고 beans:bean을 추가해서 사용
-- 이클립스 namespace 탭 context 라던지 aop라던지 mybatis-spring이라든지, security와 같은 config를 체크해서 넣을 수 있다. 
+- 이클립스 namespace 탭에서 context 라던지 aop라던지 mybatis-spring이라든지, security와 같은 config를 체크해서 넣을 수 있다. 
 ```
 <?xml version="1.0" encoding="UTF-8"?>
 <beans xmlns="http://www.springframework.org/schema/beans"

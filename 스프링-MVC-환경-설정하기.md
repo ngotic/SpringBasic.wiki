@@ -301,3 +301,16 @@ log4jdbc.spylogdelegator.name=net.sf.log4jdbc.log.slf4j.Slf4jSpyLogDelegator
     <version>5.0.7.RELEASE</version>
 </dependency>
 ```
+
+## Spring Security 추가시 web.xml에 아래 부분을 한글 필터 아래쪽에 추가
+```
+<filter>
+   <filter-name>springSecurityFilterChain</filter-name>
+   <filter-class>org.springframework.web.filter.DelegatingFilterProxy</filter-class>
+</filter>
+	   
+<filter-mapping>
+    <filter-name>springSecurityFilterChain</filter-name>
+    <url-pattern>/*</url-pattern>
+</filter-mapping>
+```	

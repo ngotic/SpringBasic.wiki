@@ -74,7 +74,7 @@
 </dependency>
 ```
 
-## Spring XML 
+## Spring XML 설정파일(OOO.xml)
 - 기본 root-context.xml의 기본 형태가 아래와 같다. 가장 바깥엔 beans인데 안쪽에 bean을 하나씩 추가해서 사용한다. 
 - servlet-context.xml는 가장 바깥엔 beans:beans를 쓰고 beans:bean을 추가해서 사용
 - 이클립스 namespace 탭에서 context 라던지 aop라던지 mybatis-spring이라든지, security와 같은 config를 체크해서 넣을 수 있다. 
@@ -86,4 +86,43 @@
         https://www.springframework.org/schema/beans/spring-beans.xsd">
 
 </beans>
+```
+## AOP 
+### AOP 설치하기 (pom.xml) 
+- aop도 특정 라이브러리 같은 걸 설치해서 사용해야 한다. aop라는 개념을 구현한 라이브러리
+```html
+<dependency>
+    <groupId>org.aspectj</groupId>
+    <artifactId>aspectjrt</artifactId>
+    <version>${org.aspectj-version}</version>
+</dependency>
+		
+<dependency>
+    <groupId>org.aspectj</groupId>
+    <artifactId>aspectjweaver</artifactId>
+    <version>${org.aspectj-version}</version>
+</dependency>
+```
+## RESTful / Ajax 
+### JSON 내보내기 (pom.xml) 
+- gson은 객체를 json으로 바꿔준다.
+- jackson-databind는 @responsebody, @requestbody 이런거 같이 쓸 때 쓴다.
+```
+<dependency>
+	<groupId>com.fasterxml.jackson.core</groupId>
+	<artifactId>jackson-databind</artifactId>
+	<version>2.15.0</version>
+</dependency>
+
+<dependency>
+	<groupId>com.fasterxml.jackson.dataformat</groupId>
+	<artifactId>jackson-dataformat-xml</artifactId>
+	<version>2.15.0</version>
+</dependency>
+
+<dependency>
+	<groupId>com.google.code.gson</groupId>
+	<artifactId>gson</artifactId>
+	<version>2.10.1</version>
+</dependency>
 ```

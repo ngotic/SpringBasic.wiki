@@ -126,3 +126,150 @@
 	<version>2.10.1</version>
 </dependency>
 ```
+
+## Request / Response 
+### POST Encoding Filter(web.xml)
+- post로 전송할 때 ??? ??? 이런거 확인할 수 있는데, 아래처럼 한글 인코딩 안했으면 일어날 수 있는 현상이다.  
+
+```html
+<filter>
+	<filter-name>encodingFilter</filter-name>
+	<filter-class>org.springframework.web.filter.CharacterEncodingFilter</filter-class>
+	<init-param>
+		<param-name>encoding</param-name>
+		<param-value>UTF-8</param-value>
+	</init-param>
+</filter>
+<filter-mapping>
+	<filter-name>encodingFilter</filter-name>
+	<!-- <url-pattern>*</url-pattern> -->
+	<servlet-name>appServlet</servlet-name>
+</filter-mapping>
+```
+
+### 사용자 예외 페이지(web.xml)
+- 404, 500 등의 예외 페이지 인데 이런거 셋팅 하는데 하는 설정
+```
+<servlet>
+	<servlet-name>appServlet</servlet-name>
+	<servlet-class>org.springframework.web.servlet.DispatcherServlet</servlet-class>
+	<init-param>
+		<param-name>contextConfigLocation</param-name>
+		<param-value>/WEB-INF/spring/appServlet/servlet-context.xml</param-value>
+	</init-param>
+	<init-param>
+		<param-name>throwExceptionIfNoHandlerFound</param-name>
+		<param-value>true</param-value>
+	</init-param>
+	<load-on-startup>1</load-on-startup>
+</servlet>
+```
+## JDBC/MyBatis > 이것은 오라클에 대한 설정이다.
+
+### Commons DBCP(pom.xml)
+
+```html
+<dependency>
+	<groupId>commons-dbcp</groupId>
+	<artifactId>commons-dbcp</artifactId>
+	<version>1.4</version>
+</dependency>
+```
+
+### Commons DBCP(root-context.xml)
+```html
+<bean id="dataSource" class="org.apache.commons.dbcp.BasicDataSource">
+	<property name="driverClassName" value="oracle.jdbc.driver.OracleDriver"></property>
+	<property name="url" value="jdbc:oracle:thin:@localhost:1521:xe"></property>
+	<property name="username" value="hr"></property>
+	<property name="password" value="java1234"></property>
+</bean>
+```
+
+### HikariCP(pom.xml)
+```
+<dependency>
+	<groupId>com.zaxxer</groupId>
+	<artifactId>HikariCP</artifactId>
+	<version>2.7.4</version>
+</dependency>
+```
+
+### HikariCP(root-context.xml)
+
+```html
+<bean id="hikariConfig" class="com.zaxxer.hikari.HikariConfig">
+	<property name="driverClassName" value="net.sf.log4jdbc.sql.jdbcapi.DriverSpy"></property>
+	<property name="jdbcUrl" value="jdbc:log4jdbc:oracle:thin:@localhost:1521:xe"></property>
+	<property name="username" value="hr"></property>
+	<property name="password" value="java1234"></property>
+</bean>
+	
+<bean id="dataSource" class="com.zaxxer.hikari.HikariDataSource" destroy-method="close">
+	<constructor-arg ref="hikariConfig"></constructor-arg>
+</bean>
+```
+
+### MyBatis XML Mapper(pom.xml)
+```html
+<dependency>
+	<groupId>org.mybatis</groupId>
+	<artifactId>mybatis</artifactId>
+	<!-- <version>3.4.6</version> warning 때문에 -->
+	<version>3.5.2</version>
+</dependency>
+
+<dependency>
+	<groupId>org.mybatis</groupId>
+	<artifactId>mybatis-spring</artifactId>
+	<version>1.3.2</version>
+</dependency>
+
+<dependency>
+	<groupId>org.springframework</groupId>
+	<artifactId>spring-tx</artifactId>
+	<version>${org.springframework-version}</version>
+</dependency>
+
+<dependency>
+	<groupId>org.springframework</groupId>
+	<artifactId>spring-jdbc</artifactId>
+	<version>${org.springframework-version}</version>
+</dependency>
+```
+
+## MyBatis XML Mapper(root-context.xml)
+```
+<bean id="sessionfactory" class="org.mybatis.spring.SqlSessionFactoryBean">
+	<property name="dataSource" ref="dataSource"></property>
+	<property name="mapperLocations" value="classpath*:mapper/*.xml"></property>
+</bean>
+	
+<bean class="org.mybatis.spring.SqlSessionTemplate">
+	<constructor-arg ref="sessionfactory"></constructor-arg>
+</bean>
+```
+
+## MyBatis XML Mapper(mapper) : mapper.xml에 넣는 틀
+```html
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="mybatis">
+
+</mapper>
+```
+
+## log4jdbc.log4j2(log4jdbc.log4j2.properties)
+```
+log4jdbc.spylogdelegator.name=net.sf.log4jdbc.log.slf4j.Slf4jSpyLogDelegator
+```
+- 로깅을 위한 설정 파일인데 log4jdbc를 쓰려면 적는 것이다. 이거 꼭 src/main/resources폴더에 넣어야 한다. 
+
+## log4jdbc.log4j2(pom.xml) > log4jdbc
+```
+<dependency>
+	<groupId>org.bgee.log4jdbc-log4j2</groupId>
+	<artifactId>log4jdbc-log4j2-jdbc4</artifactId>
+	<version>1.16</version>
+</dependency>
+```

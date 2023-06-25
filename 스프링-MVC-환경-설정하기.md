@@ -16,3 +16,53 @@
 - lombok 설치하기
 > java -jar lombok.jar 이렇게 실행해서 원하는 위치에 lombok install 한다.
 > 인텔리제이에선 문제가 일어나지 않지만 이클립스에서는 위처럼 설치 하지 않아서 ini파일에 lombok 경로 정보가 없으면 프로젝트 내에서 lombok 라이브러리를 찾지 못하는 문제가 일어난다. 
+
+- Servlet 셋팅하기 : 서블릿 버전을 현재 스프링 버전과 맞추려고 하는 것이다.
+<!-- Servlet -->
+```html
+<dependency>
+	<groupId>javax.servlet</groupId>
+	<artifactId>javax.servlet-api</artifactId>
+	<version>3.1.0</version>
+	<scope>provided</scope>
+</dependency>
+<dependency>
+	<groupId>javax.servlet.jsp</groupId>
+	<artifactId>javax.servlet.jsp-api</artifactId>
+	<version>2.3.3</version>
+	<scope>provided</scope>
+</dependency>
+```
+
+- lombok 설치하기 > 이전에 설치한 것은 자체 이클립스와 설정을 맞춘 것이고 maven 의존성에 역시 lombok을 추가해야 한다.
+```html
+<dependency>
+    <groupId>org.projectlombok</groupId>
+    <artifactId>lombok</artifactId>
+    <version>1.18.28</version>
+    <scope>provided</scope>
+</dependency>
+
+<dependency>
+   <groupId>org.springframework</groupId>
+   <artifactId>spring-test</artifactId>
+   <version>${org.springframework-version}</version>
+</dependency>
+
+
+<!-- log관련 log4j는 1.2.17 버전이 안정적이라 한다. 그리고 exclusions태그, scope태그 부분은 없애도 된다. -->
+<dependency>
+	<groupId>log4j</groupId>
+	<artifactId>log4j</artifactId>
+	<version>1.2.17</version>
+</dependency>
+
+<!-- Test 4.7이 아닌 4.12버전을 쓰자 -->
+<dependency>
+    <groupId>junit</groupId>
+    <artifactId>junit</artifactId>
+    <version>4.12</version>
+    <scope>test</scope>
+</dependency>
+```
+

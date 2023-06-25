@@ -2,6 +2,11 @@
 
 
 ### pom.xml 
+- 스프링 버전 변경하기 
+```html
+<org.springframework-version>5.0.7.RELEASE</org.springframework-version>
+```
+
 - 자바 버전 변경하기
 ```html
 <java-version>11</java-version>
@@ -34,7 +39,7 @@
 </dependency>
 ```
 
-- lombok 설치하기 > 이전에 설치한 것은 자체 이클립스와 설정을 맞춘 것이고 maven 의존성에 역시 lombok을 추가해야 한다.
+- lombok 셋팅하기 > 이전에 설치한 것은 자체 이클립스와 설정을 맞춘 것이고 maven 의존성에 역시 lombok을 추가해야 한다.
 ```html
 <dependency>
     <groupId>org.projectlombok</groupId>
@@ -48,15 +53,18 @@
    <artifactId>spring-test</artifactId>
    <version>${org.springframework-version}</version>
 </dependency>
-
-
+```
+- log4j 버전 변경하기
+```html
 <!-- log관련 log4j는 1.2.17 버전이 안정적이라 한다. 그리고 exclusions태그, scope태그 부분은 없애도 된다. -->
 <dependency>
 	<groupId>log4j</groupId>
 	<artifactId>log4j</artifactId>
 	<version>1.2.17</version>
 </dependency>
-
+```
+- junit 버전 변경하기
+```html
 <!-- Test 4.7이 아닌 4.12버전을 쓰자 -->
 <dependency>
     <groupId>junit</groupId>
@@ -66,3 +74,13 @@
 </dependency>
 ```
 
+## Spring XML 
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans
+        https://www.springframework.org/schema/beans/spring-beans.xsd">
+
+</beans>
+```
